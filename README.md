@@ -5,7 +5,9 @@ category, app`; row `idx` describes embedding `idx`).
 
 Made by `make_embeddings.ipynb`:
 1. Each ISCX VPN-nonVPN capture is labelled from its file name.
-2. Captures are split into flows with netFound's preprocessing.
+2. Captures are split into flows with netFound's preprocessing, keeping up to 1,000 flows of 3+ packets per class
+   (8,756 flows, 37 classes). Most VPN captures are raw IP (no Ethernet header), which netFound's filter silently
+   drops, so they get a blank Ethernet header first. Downloading the captures requires registering on the ISCX site.
 3. Each flow is embedded with netFound-base (`snlucsb/netFound-base` revision `b812e62`, netFound code `6baa0b4`).
    Pooling is netFound's `poolingByMean` (burst [CLS] states, padding masked). netFound's `netFoundInference.py`
    averages over padding, so a flow's vector would depend on the other flows in its batch.
