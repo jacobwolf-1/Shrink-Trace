@@ -1,4 +1,18 @@
-# Shrink-Trace
+## Data
+
+`data/embeddings.npy` (float32 `[N, 768]`, one row per network flow) and `data/labels.csv` (`idx, label, vpn,
+category, app`; row `idx` describes embedding `idx`).
+
+Made by `make_embeddings.ipynb`:
+1. Each ISCX VPN-nonVPN capture is labelled from its file name.
+2. Captures are split into flows with netFound's preprocessing.
+3. Each flow is embedded with netFound-base (`snlucsb/netFound-base` revision `b812e62`, netFound code `6baa0b4`).
+   Pooling is netFound's `poolingByMean` (burst [CLS] states, padding masked). netFound's `netFoundInference.py`
+   averages over padding, so a flow's vector would depend on the other flows in its batch.
+
+Source: ISCXVPN2016, Canadian Institute for Cybersecurity, UNB, https://www.unb.ca/cic/datasets/vpn.html
+(redistribution permitted with citation). G. Draper-Gil, A. H. Lashkari, M. Mamun, A. A. Ghorbani,
+"Characterization of Encrypted and VPN Traffic Using Time-Related Features," *ICISSP 2016*, pp. 407–414.
 
 Group members -> Jacob Wolf, Carson Stanton-Sharpless, Finley Horrowitz
 
@@ -8,7 +22,7 @@ Project Title: Shrink Trace: Quantizing Network Trace Embeddings for Similarity 
 
 Project Summary
 
-There are already strong encoders that turn network traces into embedding vectors, and those embeddings are useful for things like finding related traces. The problem is storage. Full precision embeddings take up a lot of memory once you have millions of traces, which makes large scale search expensive. Quantization shrinks each vector down to less bits so you can store more traces in the same memory, then do a fast search over the compressed vectors and rerank the top candidates with the full versions. So our research question is: how much can we compress trace embeddings before search quality deteriorates?edu
+There are already strong encoders that turn network traces into embedding vectors, and those embeddings are useful for things like finding related traces. The problem is storage. Full precision embeddings take up a lot of memory once you have millions of traces, which makes large scale search expensive. Quantization shrinks each vector down to less bits so you can store more traces in the same memory, then do a fast search over the compressed vectors and rerank the top candidates with the full versions. So our research question is: how much can we compress trace embeddings before search quality deteriorates?
 
 Data
 
@@ -33,7 +47,4 @@ Jacob: Data preprocessing and generating embeddings with the pretrained encoder.
 Carson: Implementing quantization methods and the search pipeline.
 
 Finley: Evaluation, plots, and writeup.
-
-Question
-We just wanted to ask if there would be compute allocated for the project?
 
