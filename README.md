@@ -46,7 +46,7 @@ Group Members
 
 Jacob: Data preprocessing and generating embeddings with the pretrained encoder.
 
-Carson: Implementing quantization methods and the search pipeline.
+Finley: Implementing quantization methods and the search pipeline.
 
-Finley: Evaluation, plots, and writeup.
+Carson: Evaluation, plots, and writeup.
 
