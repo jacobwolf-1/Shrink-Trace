@@ -69,7 +69,7 @@ Before reranking, binary search had a mean cosine loss of 0.00195, a 95th-percen
 
 ## Reproduce the benchmark
 
-From the repository root, install dependencies with `python -m pip install -r requirements.txt`. Open [Shrink_Trace.ipynb](Shrink_Trace.ipynb), restart the kernel, and run all cells. The included embeddings and labels are sufficient to run the benchmark.
+From the repository root, install dependencies in a clean Python environment with `python -m pip install -r requirements.txt`. Open [Shrink_Trace.ipynb](Shrink_Trace.ipynb), select that environment as the kernel, and run all cells from a fresh kernel. The included embeddings and labels are sufficient to run the benchmark. Query timings vary by machine and runtime.
 
 ## References
 
